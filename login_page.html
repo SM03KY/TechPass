@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechPass Login</title>
+<link href="site.css" rel="stylesheet"/>
+<link href="nav.css" rel="stylesheet"/>
+<style>
+    body {
+        background-color: #1e6bb8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        padding-top: 60px;
+    }
+
+    .login-card {
+        background-color: #f0f0f0;
+        padding: 30px;
+        border-radius: 15px;
+        width: 380px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        height: 80px;
+        object-fit: contain;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 18px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .password-wrapper {
+        position: relative;
+    }
+
+    .password-wrapper input[type="password"],
+    .password-wrapper input[type="text"] {
+        width: 100%;
+        padding-right: 70px;
+        padding: 10px;
+        border: 1px solid #cfcfcf;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+        background-color: #ffffff;
+        color: #333;
+    }
+
+    .toggle-pass {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #e6e6e6;
+        border: 1px solid #cfcfcf;
+        color: #333;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .toggle-pass:active { transform: translateY(-50%) scale(0.98); }
+
+    input[type="text"],
+    input[type="password"],
+    select.position-select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cfcfcf;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+        background-color: #ffffff;
+        color: #333;
+    }
+
+    select.position-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, #666 50%),
+                          linear-gradient(135deg, #666 50%, transparent 50%);
+        background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+        padding-right: 36px;
+    }
+
+    .login-btn {
+        background-color: #1e6bb8;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .login-btn:disabled {
+        background-color: #95b3d1;
+        cursor: not-allowed;
+    }
+
+    .forgot {
+        text-align: right;
+        margin-top: 8px;
+    }
+
+    .forgot a {
+        color: #1e6bb8;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+    .footer-text {
+        margin-top: 18px;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .footer-text p {
+        margin: 5px 0;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+    }
+
+    .register-link a {
+        color: #1e6bb8;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .alert {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        font-size: 13px;
+        display: none;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .loading {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        border-top-color: transparent;
+        animation: spin 1s linear infinite;
+        vertical-align: middle;
+        margin-left: 8px;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="nav-menu">
+  <a href="index.html">Home</a>
+  <a href="About_page.html">About</a>
+  <a href="service.html">Service</a>
+  <a href="Contact.html">Contact</a>
+  <a href="announcement.html">Announcement</a>
+  <a href="Request.html">Request</a>
+</div>
+</nav>
+</header>
+
+<div class="login-card">
+<div class="logo-container">
+<img alt="TechPass Logo" class="logo" src="logo/itsoc logo (no bg).png"/>
+<img alt="CCIS Logo" class="logo" src="logo/ccis logo (no bg).png"/>
+</div>
+<div class="title">TECHPASS: YOUR CAMPUS FEE SIMPLIFIED</div>
+
+<div id="alertMessage" class="alert"></div>
+
+<form id="loginForm">
+<div class="form-group">
+<label class="sr-only" for="position">Position (Officers Only)</label>
+<select class="position-select" id="position" name="position">
+<option value="">Student Login</option>
+<option disabled>--- Officers ---</option>
+<option value="President">President</option>
+<option value="Vice President">Vice President</option>
+<option value="Treasurer">Treasurer</option>
+<option value="Secretary">Secretary</option>
+<option value="Auditor">Auditor</option>
+<option value="Business Manager">Business Manager</option>
+<option value="PIO">PIO</option>
+<option value="Athletic Manager">Athletic Manager</option>
+<option value="Representative">Representative</option>
+<option value="Administrator">Administrator</option>
+</select>
+</div>
+<div class="form-group">
+<input id="student_number" name="student_number" placeholder="Student Number" required type="text"/>
+</div>
+<div class="form-group password-wrapper">
+<input id="password" name="password" placeholder="Password" required type="password"/>
+<button aria-label="Show password" class="toggle-pass" id="togglePassword" type="button">Show</button>
+</div>
+<button class="login-btn" id="loginBtn" type="submit">
+Log in
+</button>
+<div class="forgot">
+<a href="forgot_password.html">Forgot password?</a>
+</div>
+</form>
+
+<div class="register-link">
+<p>Don't have an account? <a href="register.html">Register here</a></p>
+</div>
+
+<div class="footer-text">
+<p>Is this your first time here?</p>
+<p>To proceed, use Student Portal credentials (Student number and Password).</p>
+<p>For Officers:</p>
+<p>To proceed, choose your position and use Student Portal credentials.</p>
+</div>
+</div>
+
+<script>
+// Toggle password visibility
+const pwd = document.getElementById('password');
+const btn = document.getElementById('togglePassword');
+btn.addEventListener('click', function () {
+    if (pwd.type === 'password') {
+        pwd.type = 'text';
+        btn.textContent = 'Hide';
+        btn.setAttribute('aria-label', 'Hide password');
+    } else {
+        pwd.type = 'password';
+        btn.textContent = 'Show';
+        btn.setAttribute('aria-label', 'Show password');
+    }
+});
+
+// Show alert message
+function showAlert(message, type) {
+    const alertDiv = document.getElementById('alertMessage');
+    alertDiv.textContent = message;
+    alertDiv.className = 'alert alert-' + type;
+    alertDiv.style.display = 'block';
+    
+    setTimeout(() => {
+        alertDiv.style.display = 'none';
+    }, 5000);
+}
+
+// Handle form submission
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const loginBtn = document.getElementById('loginBtn');
+    const formData = new FormData(this);
+    
+    // Disable button and show loading
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = 'Logging in...<span class="loading"></span>';
+    
+    // Send AJAX request
+    fetch('php/login.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showAlert(data.message, 'success');
+            
+            // Redirect after 1 second
+            setTimeout(() => {
+                window.location.href = data.redirect;
+            }, 1000);
+        } else {
+            showAlert(data.message, 'error');
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Log in';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showAlert('An error occurred. Please try again.', 'error');
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Log in';
+    });
+});
+</script>
+</body>
+</html>
